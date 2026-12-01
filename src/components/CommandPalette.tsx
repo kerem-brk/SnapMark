@@ -541,6 +541,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           <input
             ref={inputRef}
             type="text"
+            aria-label={isEn ? "Search commands" : "Komut ara"}
             placeholder={
               isEn
                 ? "Search or type a command... (e.g. export, tweet, fira, sunset)"

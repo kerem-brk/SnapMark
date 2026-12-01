@@ -89,9 +89,11 @@ export const PresentationMode: React.FC<PresentationModeProps> = ({
             {t.presentationTip}
           </span>
           <button
+            type="button"
             onClick={onClose}
             className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-zinc-200 transition-colors"
             title={isEn ? "Exit Presentation (Esc)" : "Sunumdan Çık (Esc)"}
+            aria-label={isEn ? "Exit Presentation (Esc)" : "Sunumdan Çık (Esc)"}
           >
             <Minimize2 className="w-3.5 h-3.5" />
             <span className="text-[11px] font-medium">{t.presentationExit}</span>
@@ -111,10 +113,12 @@ export const PresentationMode: React.FC<PresentationModeProps> = ({
       <div className="flex items-center gap-4 px-5 py-2.5 rounded-2xl bg-black/60 backdrop-blur-xl border border-white/15 shadow-2xl">
         {/* Previous Slide */}
         <button
+          type="button"
           onClick={onPrevSlide}
           disabled={activeSlideIndex <= 0}
           className="p-2 rounded-xl bg-white/5 hover:bg-white/15 disabled:opacity-30 disabled:hover:bg-white/5 text-zinc-200 transition-colors cursor-pointer"
           title={isEn ? "Previous Slide (←)" : "Önceki Slayt (←)"}
+          aria-label={isEn ? "Previous Slide (←)" : "Önceki Slayt (←)"}
         >
           <ChevronLeft className="w-5 h-5" />
         </button>
@@ -128,10 +132,12 @@ export const PresentationMode: React.FC<PresentationModeProps> = ({
 
         {/* Next Slide */}
         <button
+          type="button"
           onClick={onNextSlide}
           disabled={activeSlideIndex >= totalSlides - 1}
           className="p-2 rounded-xl bg-white/5 hover:bg-white/15 disabled:opacity-30 disabled:hover:bg-white/5 text-zinc-200 transition-colors cursor-pointer"
           title={isEn ? "Next Slide (→)" : "Sonraki Slayt (→)"}
+          aria-label={isEn ? "Next Slide (→)" : "Sonraki Slayt (→)"}
         >
           <ChevronRight className="w-5 h-5" />
         </button>

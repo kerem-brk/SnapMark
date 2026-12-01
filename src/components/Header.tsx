@@ -303,6 +303,7 @@ export const Header: React.FC<HeaderProps> = ({
                   : "text-[#A8A29E] cursor-not-allowed"
               }`}
               title={isEn ? "Undo (Ctrl+Z)" : "Geri Al (Ctrl+Z)"}
+              aria-label={isEn ? "Undo (Ctrl+Z)" : "Geri Al (Ctrl+Z)"}
             >
               <Undo2 className="w-3.5 h-3.5" />
             </button>
@@ -316,6 +317,7 @@ export const Header: React.FC<HeaderProps> = ({
                   : "text-[#A8A29E] cursor-not-allowed"
               }`}
               title={isEn ? "Redo (Ctrl+Y)" : "İleri Al (Ctrl+Y)"}
+              aria-label={isEn ? "Redo (Ctrl+Y)" : "İleri Al (Ctrl+Y)"}
             >
               <Redo2 className="w-3.5 h-3.5" />
             </button>

@@ -70,7 +70,9 @@ export const SocialFeedPreviewModal: React.FC<SocialFeedPreviewModalProps> = ({
           </div>
 
           <button
+            type="button"
             onClick={onClose}
+            aria-label="Kapat"
             className="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
             title={t.close}
           >

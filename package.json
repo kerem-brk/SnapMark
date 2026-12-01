@@ -10,7 +10,6 @@
     "test": "tsx --test src/lib/__tests__/*.test.ts"
   },
   "dependencies": {
-    "clsx": "^2.1.1",
     "html-to-image": "^1.11.11",
     "jszip": "^3.10.2",
     "lucide-react": "^0.468.0",
@@ -19,8 +18,7 @@
     "qrcode": "^1.5.4",
     "react": "^19.0.0",
     "react-colorful": "^5.8.1",
-    "react-dom": "^19.0.0",
-    "tailwind-merge": "^2.5.5"
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
