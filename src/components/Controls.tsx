@@ -4,14 +4,11 @@ import React, { useRef, useState, useMemo, useEffect } from "react";
 import { THEMES, PATTERNS, LANGUAGES, CODE_THEMES, FONT_FAMILIES, CURATED_PRESETS, PRESET_AVATARS, TILT_PRESETS, TYPEWRITER_SPEEDS, NEON_GLOW_PRESETS, GRADIENT_BORDER_PRESETS, SOCIAL_PRESETS, WINDOW_HEADER_PRESETS } from "@/lib/constants";
 import {
   CardConfig,
-  CardMode,
   VerifiedType,
   QuoteStyle,
   TiltPreset,
-  TypewriterSpeed,
   ThemeId,
   PatternId,
-  BackgroundType,
   LanguageId,
   WindowStyle,
   AspectRatioId,
@@ -22,9 +19,7 @@ import {
   CodeThemeId,
   FontFamilyId,
   SavedPreset,
-  SocialPresetId,
   LogoPosition,
-  WatermarkPosition,
   QrPosition,
 } from "@/types";
 import {
@@ -35,13 +30,11 @@ import {
   Layout,
   ShieldCheck,
   Image as ImageIcon,
-  Grid,
   Layers,
   Upload,
   Plus,
   Trash2,
   Sparkles,
-  RotateCw,
   Compass,
   ArrowRight,
   Code2,
@@ -54,12 +47,9 @@ import {
   Save,
   FolderHeart,
   Quote,
-  MessageSquareQuote,
   Box,
   QrCode,
   Terminal,
-  Globe,
-  Flame,
   GitCompare,
   Play,
   Pause,
@@ -69,6 +59,7 @@ import {
 import { HexColorPicker } from "react-colorful";
 import { generateCssGradient } from "@/lib/colorTable";
 import { getT } from "@/lib/i18n";
+import { sanitizeConfig } from "@/lib/shareUtils";
 
 interface ControlsProps {
   config: CardConfig;
@@ -181,7 +172,20 @@ const ControlsBase: React.FC<ControlsProps> = ({ config, onChange }) => {
     try {
       const stored = localStorage.getItem("snapmark_saved_presets");
       if (stored) {
-        setSavedPresets(JSON.parse(stored));
+        const parsed: unknown = JSON.parse(stored);
+        if (Array.isArray(parsed)) {
+          // Bozuk veya elle değiştirilmiş kayıtları ele, ayarları paylaşım linkiyle aynı süzgeçten geçir
+          const valid = parsed
+            .filter((p): p is Record<string, unknown> => !!p && typeof p === "object" && typeof (p as Record<string, unknown>).id === "string" && typeof (p as Record<string, unknown>).name === "string")
+            .slice(0, 100)
+            .map((p) => ({
+              id: (p.id as string).slice(0, 60),
+              name: (p.name as string).slice(0, 80),
+              createdAt: typeof p.createdAt === "number" ? p.createdAt : 0,
+              config: sanitizeConfig(p.config),
+            }));
+          setSavedPresets(valid);
+        }
       }
     } catch {
       // sessiz fallback
@@ -695,6 +699,7 @@ const ControlsBase: React.FC<ControlsProps> = ({ config, onChange }) => {
                 <div className="flex items-center gap-2 overflow-x-auto pb-1.5 pt-0.5">
                   {/* Aktif Avatar Önizleme */}
                   <div className="relative shrink-0">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- data: URL avatar */}
                     <img
                       src={config.tweetAvatar || PRESET_AVATARS[0].url}
                       alt="Aktif Avatar"
@@ -723,6 +728,7 @@ const ControlsBase: React.FC<ControlsProps> = ({ config, onChange }) => {
                         }`}
                         title={avatar.name}
                       >
+                        {/* eslint-disable-next-line @next/next/no-img-element -- data: URL avatar */}
                         <img
                           src={avatar.url}
                           alt={avatar.name}

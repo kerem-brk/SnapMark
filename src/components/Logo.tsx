@@ -196,7 +196,7 @@ export const Logo: React.FC<LogoProps> = ({
         </div>
 
         {showSubtitle && (
-          <span className="text-[10px] text-slate-400 font-mono -mt-0.5 tracking-tight">
+          <span className="text-[10px] text-[#57534E] font-mono -mt-0.5 tracking-tight">
             {subtitleText}
           </span>
         )}

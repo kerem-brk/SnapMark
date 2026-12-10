@@ -22,7 +22,6 @@ import {
   FileUp,
   Video,
   Smartphone,
-  Languages,
   Loader2,
   MoreHorizontal,
   ChevronDown,
@@ -148,6 +147,19 @@ export const Header: React.FC<HeaderProps> = ({
   const handleImportFromGithub = async () => {
     if (!importUrl.trim()) {
       setImportError(isEn ? "Please enter a valid GitHub or Gist URL." : "Lütfen geçerli bir GitHub veya Gist URL'si girin.");
+      return;
+    }
+
+    // Yalnızca GitHub adreslerinden HTTPS ile kod çekilir; başka sunucuya istek gitmez
+    const ALLOWED_IMPORT_HOSTS = new Set(["github.com", "gist.github.com", "raw.githubusercontent.com", "gist.githubusercontent.com"]);
+    let parsedImportUrl: URL | null = null;
+    try {
+      parsedImportUrl = new URL(importUrl.trim());
+    } catch {
+      parsedImportUrl = null;
+    }
+    if (!parsedImportUrl || parsedImportUrl.protocol !== "https:" || !ALLOWED_IMPORT_HOSTS.has(parsedImportUrl.hostname)) {
+      setImportError(isEn ? "Only https GitHub or Gist links are supported." : "Yalnızca https ile başlayan GitHub veya Gist linkleri destekleniyor.");
       return;
     }
 

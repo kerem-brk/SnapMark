@@ -4,12 +4,8 @@ import {
   PatternConfig,
   CodeThemeConfig,
   FontFamilyId,
-  ExportScale,
-  CodeTab,
-  SavedPreset,
   LanguageId,
   SocialPresetConfig,
-  SocialPresetId,
 } from "@/types";
 
 export const THEMES: ThemeConfig[] = [

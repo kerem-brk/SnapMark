@@ -7,7 +7,7 @@ import { generateCssGradient } from "@/lib/colorTable";
 import { getLanguageBadge } from "@/lib/languageIcons";
 import { generateQrSvg } from "@/lib/qrGenerator";
 import Prism from "prismjs";
-import { Plus, MessageCircle, Repeat2, Heart, BarChart2, Bookmark, Share2, Quote as QuoteIcon, Lock, GitCompare, Check } from "lucide-react";
+import { Plus, MessageCircle, Repeat2, Heart, BarChart2, Bookmark, Share2, Quote as QuoteIcon, Lock, GitCompare } from "lucide-react";
 import { LogoMark } from "@/components/Logo";
 
 // Doğrulanmış Hesap Rozetleri
@@ -46,6 +46,7 @@ import "prismjs/components/prism-go";
 import "prismjs/components/prism-java";
 import "prismjs/components/prism-kotlin";
 import "prismjs/components/prism-swift";
+import "prismjs/components/prism-markup-templating"; // prism-php bunu ister, önce yüklenmeli
 import "prismjs/components/prism-php";
 import "prismjs/components/prism-ruby";
 import "prismjs/components/prism-yaml";
@@ -194,38 +195,6 @@ export const PreviewCard: React.FC<PreviewCardProps> = ({
   const lines = useMemo(() => {
     return activeDisplayCode.split("\n");
   }, [activeDisplayCode]);
-
-  // Diff modu için syntax highlighting (Faz 5)
-  const highlightedBeforeCode = useMemo(() => {
-    const raw = config.diffBeforeCode || "";
-    try {
-      const grammar = Prism.languages[config.language] || Prism.languages.javascript;
-      if (grammar) {
-        return Prism.highlight(raw, grammar, config.language);
-      }
-    } catch {}
-    return raw
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;");
-  }, [config.diffBeforeCode, config.language]);
-
-  const highlightedAfterCode = useMemo(() => {
-    const raw = config.diffAfterCode || "";
-    try {
-      const grammar = Prism.languages[config.language] || Prism.languages.javascript;
-      if (grammar) {
-        return Prism.highlight(raw, grammar, config.language);
-      }
-    } catch {}
-    return raw
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;");
-  }, [config.diffAfterCode, config.language]);
-
-  const linesBefore = useMemo(() => (config.diffBeforeCode || "").split("\n"), [config.diffBeforeCode]);
-  const linesAfter = useMemo(() => (config.diffAfterCode || "").split("\n"), [config.diffAfterCode]);
 
   // Satır bazlı gerçek Git Diff hesaplaması
   const diffLines = useMemo(() => {
@@ -942,6 +911,7 @@ export const PreviewCard: React.FC<PreviewCardProps> = ({
                   {/* Profil Fotoğrafı */}
                   <div className="relative w-12 h-12 rounded-full overflow-hidden shrink-0 border border-white/10 shadow-sm bg-slate-800">
                     {config.tweetAvatar ? (
+                      // eslint-disable-next-line @next/next/no-img-element -- data: URL avatar, next/image gereksiz
                       <img
                         src={config.tweetAvatar}
                         alt={config.tweetName}

@@ -2,33 +2,31 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, Sparkles, Terminal, Layers, ShieldCheck, Download, Code2, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export const LandingHero: React.FC = () => {
   return (
     <section className="relative pt-24 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col items-center text-center overflow-hidden">
-      {/* Background Ambient Glow */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-emerald-500/5 blur-[120px] rounded-full pointer-events-none -z-10" />
 
       {/* Pill Badge */}
-      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-medium mb-8 animate-fade-in">
-        <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FF4F00]/10 border border-[#FF4F00]/25 text-[#C2410C] text-xs font-medium mb-8 animate-fade-in">
+        <span className="flex h-2 w-2 rounded-full bg-[#22C55E] animate-pulse" />
         <span>SnapMark Pro Studio v2.4</span>
-        <span className="text-slate-500">•</span>
-        <span className="text-slate-400">100% Tarayıcıda & Ücretsiz</span>
+        <span className="text-[#57534E]">•</span>
+        <span className="text-[#57534E]">100% Tarayıcıda & Ücretsiz</span>
       </div>
 
       {/* Main Headline */}
-      <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white max-w-4xl leading-[1.1] mb-6">
+      <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-[#18181B] max-w-4xl leading-[1.1] mb-6">
         Geliştiriciler için <br />
-        <span className="text-emerald-400 font-mono">
+        <span className="text-[#FF4F00] font-mono">
           Kristal Netliğinde
         </span>{" "}
         Kod Kartları
       </h1>
 
       {/* Subtitle */}
-      <p className="text-base sm:text-xl text-slate-400 max-w-2xl font-normal leading-relaxed mb-10">
+      <p className="text-base sm:text-xl text-[#57534E] max-w-2xl font-normal leading-relaxed mb-10">
         Bulanık ekran alıntıları yerine; 4K çözünürlük, 3D perspektif eğimi, çoklu carousel slaytları,
         daktilo animasyonu ve zengin tipografiyle sosyal medyada fark yaratan içerikler üretin.
       </p>
@@ -37,14 +35,14 @@ export const LandingHero: React.FC = () => {
       <div className="flex flex-col sm:flex-row items-center gap-3.5 mb-16 w-full sm:w-auto">
         <Link
           href="/studio"
-          className="w-full sm:w-auto flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-xl shadow-emerald-950/40 hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer group"
+          className="w-full sm:w-auto flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-[#FF4F00] hover:bg-[#EA580C] text-white font-semibold text-sm shadow-xl shadow-[#FF4F00]/20 hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer group"
         >
           <span>Stüdyoyu Başlat</span>
           <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
         </Link>
         <a
           href="#showcase"
-          className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white font-medium text-sm transition-all"
+          className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#FAF8F5]/90 hover:bg-[#EAE5DC] border border-[#D6D0C4] hover:border-[#57534E] text-[#57534E] hover:text-[#18181B] font-medium text-sm transition-all"
         >
           <span>Canlı Örnekleri Gör</span>
         </a>
@@ -56,8 +54,8 @@ export const LandingHero: React.FC = () => {
         <div
           className="rounded-3xl p-[1px] transition-transform duration-500 group-hover:scale-[1.01]"
           style={{
-            background: "linear-gradient(135deg, rgba(34,197,94,0.4), rgba(51,65,85,0.6))",
-            boxShadow: "0 25px 60px -15px rgba(0, 0, 0, 0.95)",
+            background: "linear-gradient(135deg, rgba(255,79,0,0.45), rgba(214,208,196,0.8))",
+            boxShadow: "0 25px 60px -20px rgba(24, 24, 27, 0.35)",
           }}
         >
           <div className="rounded-[23px] bg-[#0c121e] border border-white/10 overflow-hidden shadow-2xl">

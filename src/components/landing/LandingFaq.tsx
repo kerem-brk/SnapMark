@@ -47,13 +47,13 @@ export const LandingFaq: React.FC = () => {
     <section id="faq" className="py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
       {/* Header */}
       <div className="text-center mb-14">
-        <span className="text-xs font-semibold uppercase tracking-wider text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20">
+        <span className="text-xs font-semibold uppercase tracking-wider text-[#FF4F00] bg-[#FF4F00]/10 px-3 py-1 rounded-full border border-[#FF4F00]/25">
           Merak Edilenler
         </span>
-        <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-4 mb-3">
+        <h2 className="text-3xl sm:text-4xl font-extrabold text-[#18181B] tracking-tight mt-4 mb-3">
           Sıkça Sorulan Sorular
         </h2>
-        <p className="text-slate-400 text-sm sm:text-base">
+        <p className="text-[#57534E] text-sm sm:text-base">
           SnapMark kullanımı, gizlilik ve özellikler hakkında aklınıza takılanlar.
         </p>
       </div>
@@ -67,8 +67,8 @@ export const LandingFaq: React.FC = () => {
               key={idx}
               className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
                 isOpen
-                  ? "bg-slate-900/90 border-indigo-500/40 shadow-lg shadow-indigo-500/5"
-                  : "bg-slate-900/40 border-slate-800/80 hover:border-slate-700/80"
+                  ? "bg-[#FAF8F5]/90 border-[#FF4F00]/40 shadow-lg shadow-[#FF4F00]/5"
+                  : "bg-[#FAF8F5]/40 border-[#D6D0C4] hover:border-[#57534E]/80"
               }`}
             >
               <button
@@ -76,20 +76,20 @@ export const LandingFaq: React.FC = () => {
                 className="w-full px-6 py-4 sm:py-5 flex items-center justify-between text-left cursor-pointer gap-4"
               >
                 <div className="flex items-center gap-3">
-                  <HelpCircle className="w-5 h-5 text-indigo-400 flex-shrink-0" />
-                  <span className="text-sm sm:text-base font-semibold text-slate-100">
+                  <HelpCircle className="w-5 h-5 text-[#FF4F00] flex-shrink-0" />
+                  <span className="text-sm sm:text-base font-semibold text-[#18181B]">
                     {faq.question}
                   </span>
                 </div>
                 <ChevronDown
-                  className={`w-5 h-5 text-slate-400 transition-transform duration-200 flex-shrink-0 ${
-                    isOpen ? "rotate-180 text-indigo-400" : ""
+                  className={`w-5 h-5 text-[#57534E] transition-transform duration-200 flex-shrink-0 ${
+                    isOpen ? "rotate-180 text-[#FF4F00]" : ""
                   }`}
                 />
               </button>
 
               {isOpen && (
-                <div className="px-6 pb-5 pt-1 text-xs sm:text-sm text-slate-400 leading-relaxed border-t border-slate-800/60 pl-14">
+                <div className="px-6 pb-5 pt-1 text-xs sm:text-sm text-[#57534E] leading-relaxed border-t border-[#D6D0C4] pl-14">
                   {faq.answer}
                 </div>
               )}

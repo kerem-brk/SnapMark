@@ -502,3 +502,17 @@ export function sanitizeConfig(input: unknown): Partial<CardConfig> {
 
   return clean;
 }
+
+/**
+ * İndirilen dosyanın adını kart başlığından güvenli üretir: Windows/macOS'ta yasak karakterleri ve kontrol karakterlerini atar.
+ */
+export function safeFileBase(title: unknown, fallback = "snapmark"): string {
+  if (typeof title !== "string") return fallback;
+  const cleaned = title
+    .replace(/[<>:"/\\|?*\u0000-\u001F]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/^\.+/, "")
+    .slice(0, 80);
+  return cleaned || fallback;
+}

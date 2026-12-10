@@ -66,16 +66,16 @@ export const LandingShowcase: React.FC = () => {
     <section id="showcase" className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       {/* Section Header */}
       <div className="text-center max-w-3xl mx-auto mb-14">
-        <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20 font-mono">
+        <span className="text-xs font-semibold uppercase tracking-wider text-[#FF4F00] bg-[#FF4F00]/10 px-3 py-1 rounded-full border border-[#FF4F00]/25 font-mono">
           Çok Amaçlı Tuval
         </span>
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mt-4 mb-4">
+        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#18181B] tracking-tight mt-4 mb-4">
           Her İçerik Türü İçin <br />
-          <span className="text-emerald-400 font-mono">
+          <span className="text-[#FF4F00] font-mono">
             Özelleştirilmiş Formatlar
           </span>
         </h2>
-        <p className="text-slate-400 text-sm sm:text-base">
+        <p className="text-[#57534E] text-sm sm:text-base">
           SnapMark sadece bir kod güzelleştirici değil; geliştiricilerin tüm görsel paylaşım ihtiyaçlarını karşılayan hepsi bir arada tasarım stüdyosudur.
         </p>
       </div>
@@ -90,15 +90,15 @@ export const LandingShowcase: React.FC = () => {
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer ${
                 isActive
-                  ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-500 scale-105"
-                  : "bg-slate-900/80 text-slate-400 hover:text-slate-200 hover:bg-slate-800/80 border border-slate-800"
+                  ? "bg-[#FF4F00] text-white shadow-lg shadow-[#FF4F00]/30 border border-[#FF4F00] scale-105"
+                  : "bg-[#FAF8F5]/80 text-[#57534E] hover:text-[#18181B] hover:bg-[#EAE5DC] border border-[#D6D0C4]"
               }`}
             >
               {tab.icon}
               <span>{tab.label}</span>
               <span
                 className={`text-[10px] px-1.5 py-0.5 rounded-md font-mono ${
-                  isActive ? "bg-white/20 text-white" : "bg-slate-800 text-slate-400"
+                  isActive ? "bg-white/20 text-white" : "bg-[#EAE5DC] text-[#57534E]"
                 }`}
               >
                 {tab.badge}
@@ -109,36 +109,34 @@ export const LandingShowcase: React.FC = () => {
       </div>
 
       {/* Showcase Grid: Details Left, Card Preview Right */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-slate-950/60 border border-slate-800/80 rounded-3xl p-6 sm:p-10 shadow-2xl backdrop-blur-sm relative overflow-hidden">
-        {/* Glow Accent */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-600/10 blur-[100px] pointer-events-none" />
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#F4F1EA]/60 border border-[#D6D0C4] rounded-3xl p-6 sm:p-10 shadow-2xl backdrop-blur-sm relative overflow-hidden">
 
         {/* Left Column: Context Info */}
         <div className="lg:col-span-5 flex flex-col justify-center text-left space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-indigo-500/10 text-indigo-300 text-xs font-medium w-fit border border-indigo-500/20">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#FF4F00]/10 text-[#C2410C] text-xs font-medium w-fit border border-[#FF4F00]/25">
             {currentTab.icon}
             <span>{currentTab.label} Modu</span>
           </div>
 
-          <h3 className="text-2xl sm:text-3xl font-bold text-white leading-snug">
+          <h3 className="text-2xl sm:text-3xl font-bold text-[#18181B] leading-snug">
             {currentTab.title}
           </h3>
 
-          <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
+          <p className="text-[#57534E] text-sm sm:text-base leading-relaxed">
             {currentTab.desc}
           </p>
 
-          <ul className="space-y-3 text-xs sm:text-sm text-slate-300">
+          <ul className="space-y-3 text-xs sm:text-sm text-[#57534E]">
             <li className="flex items-center gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-[#FF4F00] flex-shrink-0" />
               <span>4K Ultra-HD Retina kalitesinde anında dışa aktarma</span>
             </li>
             <li className="flex items-center gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-[#FF4F00] flex-shrink-0" />
               <span>Sosyal medya en-boy oranlarına tek tıkla otomatik sığdırma</span>
             </li>
             <li className="flex items-center gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-[#FF4F00] flex-shrink-0" />
               <span>Özel filigran ve marka logosu entegrasyonu</span>
             </li>
           </ul>
@@ -146,7 +144,7 @@ export const LandingShowcase: React.FC = () => {
           <div className="pt-2">
             <Link
               href="/studio"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-emerald-950/40 transition-all cursor-pointer group"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#FF4F00] hover:bg-[#EA580C] text-white text-xs sm:text-sm font-semibold shadow-lg shadow-[#FF4F00]/20 transition-all cursor-pointer group"
             >
               <span>Bu Modu Stüdyoda Aç</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

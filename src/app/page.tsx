@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col selection:bg-indigo-500 selection:text-white">
+    <div className="min-h-screen bg-[#F4F1EA] text-[#18181B] flex flex-col selection:bg-[#FF4F00] selection:text-white">
       {/* Navigation Bar */}
       <LandingNavbar />
 

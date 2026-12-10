@@ -1,8 +1,8 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { encodeShareData, decodeShareData, sanitizeConfig, isSafeImageUrl } from "../shareUtils";
+import { encodeShareData, decodeShareData, sanitizeConfig, isSafeImageUrl, safeFileBase } from "../shareUtils";
 import { computeDiff, computeLineDiff, computeSplitDiff } from "../diffUtils";
-import { CardConfig } from "../../types";
+import {  } from "../../types";
 
 describe("SnapMark - Share Utils", () => {
   it("encodeShareData and decodeShareData roundtrip UTF-8 data correctly", () => {
@@ -122,5 +122,35 @@ describe("SnapMark - isSafeImageUrl built-in avatars", () => {
   it("accepts encoded SVG data URLs with spaces, quotes and parentheses", () => {
     assert.equal(isSafeImageUrl("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle fill='url(%23g1)'/%3E%3C/svg%3E"), true);
     assert.equal(isSafeImageUrl('data:image/png;base64,AAAA"x'), false);
+  });
+});
+
+describe("SnapMark - güvenlik süzgeçleri", () => {
+  it("sanitizeConfig rejects unknown languages, remote images and CSS injection in colors", () => {
+    const clean = sanitizeConfig({
+      language: "__proto__",
+      customBgUrl: "https://evil.example/track.png",
+      logoUrl: "javascript:alert(1)",
+      tiltGlowColor: "url(https://evil.example)",
+      gradientStops: [
+        { color: "red;background:url(https://evil.example)", position: 5 },
+        { color: "#fff", position: 50 },
+      ],
+      code: "<script>alert(1)</script>",
+    });
+    assert.equal(clean.language, undefined);
+    assert.equal(clean.customBgUrl, undefined);
+    assert.equal(clean.logoUrl, undefined);
+    assert.equal(clean.tiltGlowColor, undefined);
+    assert.equal(clean.gradientStops, undefined);
+    assert.equal(clean.code, "<script>alert(1)</script>"); // metin olarak saklanır, ekranda kaçışlanır
+  });
+
+  it("safeFileBase strips characters that are illegal in file names", () => {
+    assert.equal(safeFileBase('<img src=x onerror="a">'), "img src=x onerror=a");
+    assert.equal(safeFileBase("../../x"), "x");
+    assert.equal(safeFileBase("demo.ts"), "demo.ts");
+    assert.equal(safeFileBase(""), "snapmark");
+    assert.equal(safeFileBase(undefined), "snapmark");
   });
 });

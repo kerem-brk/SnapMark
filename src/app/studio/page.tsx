@@ -13,7 +13,7 @@ import { PresentationMode } from "@/components/PresentationMode";
 import { SocialFeedPreviewModal } from "@/components/SocialFeedPreviewModal";
 import { ColorPaletteModal } from "@/components/ColorPaletteModal";
 import { CuratedGradient } from "@/lib/colorTable";
-import { decodeShareData, sanitizeConfig } from "@/lib/shareUtils";
+import { decodeShareData, sanitizeConfig, safeFileBase } from "@/lib/shareUtils";
 import {
   DEFAULT_CONFIG,
   updateFilenameExtension,
@@ -579,7 +579,7 @@ export default function Home() {
           filter: (node: HTMLElement) => !node?.dataset?.exportIgnore,
         });
         const link = document.createElement("a");
-        link.download = `${config.title || "snapmark"}.png`;
+        link.download = `${safeFileBase(config.title)}.png`;
         link.href = dataUrl;
         link.click();
         showToast("Panoya kopyalanamadı, PNG olarak indirildi", "info");
@@ -606,7 +606,7 @@ export default function Home() {
       });
 
       const link = document.createElement("a");
-      link.download = `${config.title || "snapmark"}.png`;
+      link.download = `${safeFileBase(config.title)}.png`;
       link.href = dataUrl;
       link.click();
       showToast("PNG görseli indirildi", "success", `${config.exportScale || 2}x çözünürlükte kaydedildi`);
@@ -631,7 +631,7 @@ export default function Home() {
       });
 
       const link = document.createElement("a");
-      link.download = `${config.title || "snapmark"}.svg`;
+      link.download = `${safeFileBase(config.title)}.svg`;
       link.href = dataUrl;
       link.click();
       showToast("Vektörel SVG indirildi", "info", "Sınırsız ölçeklenebilir vektör çıktısı");
@@ -1223,7 +1223,7 @@ export default function Home() {
 
       const url = URL.createObjectURL(videoBlob);
       const link = document.createElement("a");
-      link.download = `${config.title || "snapmark"}-animation.webm`;
+      link.download = `${safeFileBase(config.title)}-animation.webm`;
       link.href = url;
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 2500);

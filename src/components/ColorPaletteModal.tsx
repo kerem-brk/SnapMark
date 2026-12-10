@@ -5,9 +5,8 @@ import {
   OPEN_SOURCE_COLOR_TABLE,
   CURATED_OPEN_SOURCE_GRADIENTS,
   CuratedGradient,
-  ColorFamily,
 } from "@/lib/colorTable";
-import { GradientColorStop, GradientType } from "@/types";
+import {  } from "@/types";
 import { HexColorPicker } from "react-colorful";
 import { X, Search, Check, Sparkles, Palette, Sliders, Copy } from "lucide-react";
 

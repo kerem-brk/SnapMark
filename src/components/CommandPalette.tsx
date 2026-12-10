@@ -449,7 +449,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     onExportVideo,
     onOpenFeedPreview,
     onToggleLanguage,
-    uiLanguage,
     onCopyImage,
     onOpenShortcuts,
     onTogglePresentation,
