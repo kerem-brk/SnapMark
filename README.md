@@ -45,6 +45,10 @@ The app runs at `http://localhost:3000`. To set the domain used in share links, 
 
 Next.js 15, React, TypeScript, Tailwind CSS, Prism.js, html-to-image.
 
+## Support
+
+This app is free and open source. If it helps you, you can support it through [GitHub Sponsors](https://github.com/sponsors/kerem-brk).
+
 ## License
 
 MIT. See [LICENSE](LICENSE).

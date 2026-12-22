@@ -45,6 +45,10 @@ Uygulama `http://localhost:3000` adresinde açılır. Paylaşım linklerinin ala
 
 Next.js 15, React, TypeScript, Tailwind CSS, Prism.js, html-to-image.
 
+## Destek
+
+Bu uygulama ücretsiz ve açık kaynak. İşine yararsa [GitHub Sponsors](https://github.com/sponsors/kerem-brk) üzerinden destek olabilirsin.
+
 ## Lisans
 
 MIT. Ayrıntı [LICENSE](LICENSE) dosyasında.

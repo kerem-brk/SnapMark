@@ -2,7 +2,8 @@
 const config = {
   plugins: {
     tailwindcss: {},
-    autoprefixer: {},
+    // Geliştirmede Turbopack önekleri kendisi ekler; autoprefixer'ı yüklemek açılışı yavaşlatıyor.
+    ...(process.env.NODE_ENV === "production" ? { autoprefixer: {} } : {}),
   },
 };
 
