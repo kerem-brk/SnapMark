@@ -21,6 +21,7 @@ import {
   SavedPreset,
   LogoPosition,
   QrPosition,
+  ToastType,
 } from "@/types";
 import {
   Search,
@@ -64,6 +65,7 @@ import { sanitizeConfig } from "@/lib/shareUtils";
 interface ControlsProps {
   config: CardConfig;
   onChange: (updates: Partial<CardConfig>) => void;
+  onNotify: (message: string, type: ToastType) => void;
 }
 
 interface AccordionSectionProps {
@@ -136,7 +138,7 @@ const AccordionSection: React.FC<AccordionSectionProps> = ({
   );
 };
 
-const ControlsBase: React.FC<ControlsProps> = ({ config, onChange }) => {
+const ControlsBase: React.FC<ControlsProps> = ({ config, onChange, onNotify }) => {
   const t = getT(config.uiLanguage);
   const isEn = config.uiLanguage === "en";
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -278,7 +280,8 @@ const ControlsBase: React.FC<ControlsProps> = ({ config, onChange }) => {
     if (!file) return;
 
     if (file.size > 2 * 1024 * 1024) {
-      alert(isEn ? "File size must be under 2MB" : "Görsel boyutu en fazla 2MB olabilir");
+      onNotify(isEn ? "File size must be under 2MB" : "Görsel boyutu en fazla 2MB olabilir", "error");
+      e.target.value = "";
       return;
     }
 
@@ -365,7 +368,8 @@ const ControlsBase: React.FC<ControlsProps> = ({ config, onChange }) => {
     if (!file) return;
 
     if (file.size > 2 * 1024 * 1024) {
-      alert(isEn ? "File size must be under 2MB" : "Görsel boyutu en fazla 2MB olabilir");
+      onNotify(isEn ? "File size must be under 2MB" : "Görsel boyutu en fazla 2MB olabilir", "error");
+      e.target.value = "";
       return;
     }
 
@@ -386,7 +390,8 @@ const ControlsBase: React.FC<ControlsProps> = ({ config, onChange }) => {
     if (!file) return;
 
     if (file.size > 2 * 1024 * 1024) {
-      alert(isEn ? "File size must be under 2MB" : "Görsel boyutu en fazla 2MB olabilir");
+      onNotify(isEn ? "File size must be under 2MB" : "Görsel boyutu en fazla 2MB olabilir", "error");
+      e.target.value = "";
       return;
     }
 
@@ -3476,7 +3481,7 @@ const ControlsBase: React.FC<ControlsProps> = ({ config, onChange }) => {
 // Controls bu alanları göstermez (slaytlardan yalnızca sayısını kullanır).
 const CONTROLS_IGNORED_KEYS = new Set<string>(["code", "tabs", "slides"]);
 const areControlsPropsEqual = (prev: ControlsProps, next: ControlsProps): boolean => {
-  if (prev.onChange !== next.onChange) return false;
+  if (prev.onChange !== next.onChange || prev.onNotify !== next.onNotify) return false;
   const a = prev.config as unknown as Record<string, unknown>;
   const b = next.config as unknown as Record<string, unknown>;
   if (a === b) return true;

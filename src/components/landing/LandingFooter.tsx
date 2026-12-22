@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, Sparkles, Keyboard } from "lucide-react";
+import { ProjectLinks } from "@/components/ProjectLinks";
 import { Logo } from "@/components/Logo";
 
 export const LandingFooter: React.FC = () => {
@@ -51,7 +52,7 @@ export const LandingFooter: React.FC = () => {
         <Logo href="/" size={34} showBadge={false} showSubtitle={true} subtitleText="Pro Code Studio" />
 
         {/* Navigation Links */}
-        <div className="flex items-center gap-6 text-xs font-medium text-[#57534E]">
+        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs font-medium text-[#57534E]">
           <Link href="/studio" className="hover:text-[#18181B] transition-colors">
             Stüdyo
           </Link>
@@ -64,6 +65,7 @@ export const LandingFooter: React.FC = () => {
           <a href="#faq" className="hover:text-[#18181B] transition-colors">
             SSS
           </a>
+          <ProjectLinks className="gap-6" linkClassName="hover:text-[#18181B]" />
         </div>
 
         {/* Shortcuts & Made with Love */}

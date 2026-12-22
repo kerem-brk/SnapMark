@@ -23,6 +23,7 @@ import {
 import { CardConfig, CarouselSlide, CardMode, ToastMessage, ToastType, ThemeId, FontFamilyId } from "@/types";
 import { toPng, toBlob, toSvg } from "html-to-image";
 import { Eye, Edit3, Sliders, PanelLeftOpen, ZoomIn, ZoomOut } from "lucide-react";
+import { ProjectLinks } from "@/components/ProjectLinks";
 import JSZip from "jszip";
 import { exportSlidesToPdf } from "@/lib/pdfExport";
 
@@ -1516,7 +1517,7 @@ export default function Home() {
           }`}
         >
           <div className="w-full md:w-[380px] lg:w-[410px] xl:w-[430px] h-full overflow-hidden">
-            <Controls config={config} onChange={handleConfigChange} />
+            <Controls config={config} onChange={handleConfigChange} onNotify={showToast} />
           </div>
         </aside>
 
@@ -1637,7 +1638,8 @@ export default function Home() {
 
           {/* Alt Bilgi */}
           <footer className="text-center text-[11px] text-[#78716C] py-2">
-            ⚡ SnapMark Pro Studio • Teenage Engineering & Dieter Rams Warm Alabaster Edition
+            <span className="mr-3">SnapMark</span>
+            <ProjectLinks linkClassName="underline hover:text-[#18181B]" />
           </footer>
         </main>
 

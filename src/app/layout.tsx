@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { siteUrl } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -11,8 +12,6 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://snapmark.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -60,7 +59,6 @@ export const metadata: Metadata = {
     title: "SnapMark — 4K Kod Görsel Kart Stüdyosu",
     description:
       "Kod parçacıklarını sosyal medya için 4K kartlara ve animasyonlu videolara dönüştürün.",
-    creator: "@snapmark",
   },
   robots: {
     index: true,
